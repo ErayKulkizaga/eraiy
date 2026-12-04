@@ -1,6 +1,6 @@
 # erAIy Careers
 
-A Claude skill for finding relevant jobs, turning a candidate's CV and portfolio into job-specific resumes, and submitting authorized applications with Claude in Chrome. It carries over JobAutomation's screening, evidence-based tailoring, and duplicate checks. The skill speaks the user's language and follows the employer's requested CV language.
+A Claude skill for job seekers in any occupation. Set up your search preferences, find suitable openings, and turn your own work, training and achievements into job-specific resumes. Claude in Chrome can submit applications within an explicitly authorized scope. A CV or portfolio is optional.
 
 ## ZIP'siz kurulum
 
@@ -18,7 +18,13 @@ claude plugin install eraiy-careers --marketplace ErayKulkizaga/eraiy-careers
 
 Açık bir Claude Code oturumunda aynı komutu `/plugin install eraiy-careers --marketplace ErayKulkizaga/eraiy-careers` olarak çalıştırıp kurulumu onaylayabilirsin. [Claude Code kurulum kılavuzu](https://code.claude.com/docs/en/plugins/install#add-a-marketplace-and-install-in-one-command)
 
-Kurulumdan sonra **job-application** skill'ini seç ve CV'ni, portfolyo bağlantılarını paylaş. İlk deneme için “Job Application skill'ini kullan. Bu ilan için portfolyomdaki en ilgili projelerle PDF ve DOCX CV hazırla. ATS terim raporunu göster. Başvuru yapma.” diyebilirsin.
+## İlk kullanım
+
+> Job Application skill'ini kullan. İş arama profilimi sıfırdan birlikte oluşturalım. Gerekli soruları bana sor.
+
+Claude hedeflediğin işleri, nerede ve nasıl çalışmak istediğini ve deneyimini sorar. CV'n varsa paylaşabilir, yoksa deneyimini, eğitimini veya gönüllü işlerini anlatabilirsin. Portfolyo gerekmiyor. Arama, CV hazırlama veya başvuru yardımından hangisini istediğini belirt.
+
+Sonraki çalışmalarda profili kullanmak için Claude'a seçtiğin özel klasöre kaydetmesini söyle. Yalnızca bu sohbet için de ilerleyebilirsin. Otomatik başvuru için aynı aday klasöründeki takip dosyasına erişim ve o çalışma için gönderim yetkisi gerekir.
 
 ## Chrome ile otomatik başvuru
 
@@ -26,7 +32,7 @@ Claude Cowork'ta **Settings → Cowork → Preferred browser → Chrome (Claude 
 
 Claude Code'da plugin kurulduktan sonra `claude --chrome` çalıştır ve `/eraiy-careers:job-application` seç. Yerel geliştirme için bu klasörde `claude --plugin-dir . --chrome` kullanabilirsin. `/chrome` bağlantıyı ve tarayıcı izinlerini gösterir. [Claude Code ve Chrome](https://code.claude.com/docs/en/chrome)
 
-> CV'mi ve portfolyomu kullan. Türkiye'de uzaktan junior veri analisti ilanlarını ve resmi şirket kariyer sayfalarını tara. Uygun ilanlara ilanın dilinde CV hazırla. Bu çalışmada en fazla 3 uygun ilana bu sayfalardan veya yönlendirdikleri resmi ATS formlarından Chrome ile otomatik başvur. Sonuçları takip dosyasına kaydet.
+> Profilime göre Ankara'daki tam zamanlı mağaza vardiya sorumlusu ilanlarını tara. Deneyimime uyan iki ilan için CV hazırla. Başvuru yapma.
 
 CV oluşturucu Python 3.10+ ve [üç Python paketi](skills/job-application/scripts/requirements.txt) kullanır. Claude'un çalıştığı ortamda bunlar varsa yeniden kurulum gerekmez. Chrome olmadan ilan tarama ve CV hazırlama yapılabilir. Gönderim, tarayıcıda gerekli izinlerin, desteklenen formun ve CV yükleme erişiminin bulunmasına bağlıdır.
 

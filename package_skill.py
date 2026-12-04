@@ -8,6 +8,7 @@ FILES = (
     "SKILL.md",
     "references/browser.md",
     "references/candidate.md",
+    "references/candidate-profile-template.md",
     "references/cv.md",
     "scripts/build_cv.py",
     "scripts/cv_package.py",

@@ -1,4 +1,8 @@
 __pycache__/
 .venv/
 private/
+candidate-profile.md
+*.sqlite3*
+.env
+.env.*
 job-application.zip

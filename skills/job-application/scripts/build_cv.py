@@ -1,4 +1,4 @@
-"""Portable CV renderer adapted from JobAutomation."""
+"""Portable single-column CV renderer."""
 import re
 from datetime import datetime
 import os

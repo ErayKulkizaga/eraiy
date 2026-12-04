@@ -49,7 +49,7 @@ def make_report(terms, texts):
     entries = []
     confirmed = {"required": 0, "preferred": 0}
     total = dict.fromkeys(confirmed, 0)
-    review = False
+    review = not terms
     for entry in terms:
         term, priority, evidence = (entry[key] for key in ("term", "priority", "evidence"))
         found = [fmt for fmt, text in texts.items() if contains(text, term)]
@@ -64,7 +64,7 @@ def make_report(terms, texts):
             status = f"{priority} missing"
             review |= priority == "required"
         entries.append(f"- {status} | {term} | found in {', '.join(found) or 'neither file'}")
-    summary = ["ATS text coverage", f"Required-term review: {'needed' if review else 'clear'}"]
+    summary = ["ATS text coverage", f"Submission review: {'needed' if review else 'clear'}"]
     summary += [f"{k.capitalize()}: {confirmed[k]}/{total[k]} evidence-listed terms present in both files"
                 for k in confirmed if total[k]]
     if not terms:

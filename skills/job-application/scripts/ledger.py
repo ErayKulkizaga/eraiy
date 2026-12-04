@@ -33,6 +33,9 @@ def main():
     finish.add_argument("id", type=int)
     finish.add_argument("status", choices=("submitted", "blocked", "unverified"))
     finish.add_argument("note")
+    confirm = commands.add_parser("confirm", help="Record a verified receipt for an existing reservation.")
+    confirm.add_argument("id", type=int)
+    confirm.add_argument("note")
     args = parser.parse_args()
 
     try:
@@ -59,14 +62,21 @@ def main():
                     "INSERT INTO applications(company, role, company_key, role_key, url) VALUES (?, ?, ?, ?, ?)",
                     (args.company, args.role, company_key, role_key, url_key(args.url)),
                 ).lastrowid
-            elif args.command == "finish":
+            elif args.command in {"finish", "confirm"}:
                 if not args.note.strip():
                     raise ValueError("A short confirmation or blocker is required.")
-                changed = db.execute(
-                    """UPDATE applications SET status = ?, note = ?, updated_at = CURRENT_TIMESTAMP
-                       WHERE id = ? AND status = 'pending'""",
-                    (args.status, args.note, args.id),
-                )
+                if args.command == "finish":
+                    changed = db.execute(
+                        """UPDATE applications SET status = ?, note = ?, updated_at = CURRENT_TIMESTAMP
+                           WHERE id = ? AND status = 'pending'""",
+                        (args.status, args.note, args.id),
+                    )
+                else:
+                    changed = db.execute(
+                        """UPDATE applications SET status = 'submitted', note = ?, updated_at = CURRENT_TIMESTAMP
+                           WHERE id = ? AND status IN ('pending', 'blocked', 'unverified')""",
+                        (args.note, args.id),
+                    )
                 if changed.rowcount != 1:
                     raise ValueError("Reservation does not exist or has already been recorded.")
                 result = args.id
