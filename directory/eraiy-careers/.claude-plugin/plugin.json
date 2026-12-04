@@ -1,0 +1,14 @@
+{
+  "name": "eraiy-careers",
+  "displayName": "erAIy",
+  "version": "0.3.0",
+  "description": "Evaluate a supplied job posting, draft a resume grounded in your experience, and practice for an interview in Claude.",
+  "author": {
+    "name": "ErayKulkizaga"
+  },
+  "license": "MIT",
+  "icon": "./.claude-plugin/icon.png",
+  "documentationUrl": "https://github.com/ErayKulkizaga/eraiy/tree/main/directory/eraiy-careers",
+  "supportUrl": "https://github.com/ErayKulkizaga/eraiy/issues",
+  "privacyPolicyUrl": "https://github.com/ErayKulkizaga/eraiy/blob/main/directory/eraiy-careers/PRIVACY.md"
+}
