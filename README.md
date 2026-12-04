@@ -1,43 +1,62 @@
-# erAIy Careers
+<p align="center">
+  <img src=".claude-plugin/icon.png" alt="erAIy logosu" width="150">
+</p>
 
-A Claude skill for job seekers in any occupation. Set up your search preferences, find suitable openings, and turn your own work, training and achievements into job-specific resumes. Claude in Chrome can submit applications within an explicitly authorized scope. A CV or portfolio is optional.
+<h1 align="center">erAIy</h1>
 
-## ZIP'siz kurulum
+<p align="center"><em>Uygun ilanı bul, CV’ni hazırla, başvurunu takip et.</em></p>
 
-### Claude ve Cowork
+<p align="center">
+  <a href="#kurulum"><strong>Kurulum</strong></a> ·
+  <a href="#ilk-aramani-yap">İlk arama</a> ·
+  <a href="#cv-ve-ats">CV ve ATS</a> ·
+  <a href="#chrome-ile-basvuru">Chrome ile başvuru</a>
+</p>
 
-**Plugins → Add marketplace → Add from a repository** menüsüne `https://github.com/ErayKulkizaga/eraiy-careers` adresini gir. Eklenen katalogdan **eraiy-careers** eklentisini kur. Bazı hesaplarda menü **Customize → Plugins** altında görünür. [Claude plugin kılavuzu](https://support.claude.com/en/articles/13837440-use-plugins-in-claude)
+<p align="center">
+  <img src="assets/overview.png" alt="erAIy akışı. İlan eşleşmesi, PDF ve DOCX CV hazırlama, başvuru teyidi ve takibi." width="100%">
+</p>
 
-### Claude Code
+İş ilanındaki şartları kendi deneyiminle karşılaştır. erAIy, Claude içinde hedeflerini sorar, uygun ilanları gerekçeleriyle listeler ve seçtiğin ilan için CV hazırlar. CV’n veya portfolyon yoksa eğitimini, deneyimini ve yaptığın işleri anlatarak başlayabilirsin.
 
-Claude Code 2.1.292 ve üzeri için terminalde:
+<a name="ilk-aramani-yap"></a>
+
+## İlk aramanı yap
+
+> Ankara’da gündüz vardiyası olan mağaza sorumlusu ilanlarını bul. Ulaşım sürem 30 dakikayı geçmesin. Önce uygun ilanları ve açık kalan soruları göster.
+
+<p align="center">
+  <img src="assets/candidate-example.png" alt="Sentetik mağaza sorumlusu örneği. İlanın istediği stok sayımı ve müşteri hizmetleri adayın deneyiminde var. POS deneyimi doğrulanmadı." width="100%">
+</p>
+
+Claude ilanda yazan şartları deneyiminle karşılaştırır. Vardiya, ulaşım, lisans veya benzeri bir koşul belirsizse başvuruya geçmeden önce açık soruyu gösterir. İlk defa kullanıyorsan “Job Application skill’ini kullan, iş arama profilimi sıfırdan oluşturmak için bana soru sor” diyebilirsin.
+
+## CV ve ATS
+
+> İkinci ilan için CV hazırla. İlandaki hangi zorunlu terimlerin PDF ve DOCX’te yer aldığını göster.
+
+<p align="center">
+  <img src="assets/ats-example.png" alt="Örnek ATS raporu. Stock counts ve customer service iki CV dosyasında da var. Doğrulanmayan point of sale terimi CV’de yer almıyor." width="100%">
+</p>
+
+erAIy ilana özel PDF ve DOCX üretir. ATS raporu, ilandaki terimlerin iki dosyanın metninde de okunup okunmadığını gösterir. Yukarıdaki görseller sentetik bir adayın akışını örnekler. CV üretmek için Python 3.10+ ve [Python paketleri](skills/job-application/scripts/requirements.txt) gerekir.
+
+<a name="chrome-ile-basvuru"></a>
+
+## Chrome ile başvuru
+
+Claude in Chrome bağlandığında erAIy, açıkça izin verdiğin ilanlarda form doldurabilir ve doğru CV’yi yükleyebilir. Zorunlu bir yanıt eksikse sana sorar. Gönderim teyidini başvuru kaydına işler. [Claude Code ve Chrome](https://code.claude.com/docs/en/chrome)
+
+Aday profili, üretilen CV’ler ve başvuru geçmişi için kendi özel çalışma klasörünü kullanabilirsin. Başvuru sırasında ilgili bilgiler ve CV, izin verdiğin işveren formuna aktarılır.
+
+## Kurulum
+
+**Claude Code** kullanıyorsan terminalde çalıştır.
 
 ```sh
-claude plugin install eraiy-careers --marketplace ErayKulkizaga/eraiy-careers
+claude plugin install eraiy-careers --marketplace ErayKulkizaga/eraiy
 ```
 
-Açık bir Claude Code oturumunda aynı komutu `/plugin install eraiy-careers --marketplace ErayKulkizaga/eraiy-careers` olarak çalıştırıp kurulumu onaylayabilirsin. [Claude Code kurulum kılavuzu](https://code.claude.com/docs/en/plugins/install#add-a-marketplace-and-install-in-one-command)
+Kurulumdan sonra `/eraiy-careers:job-application` komutuyla başla. Tarayıcı erişimi gerekiyorsa Claude Code’u `claude --chrome` ile aç. [Claude Code kurulum rehberi](https://code.claude.com/docs/en/plugins/install#add-a-marketplace-and-install-in-one-command)
 
-## İlk kullanım
-
-> Job Application skill'ini kullan. İş arama profilimi sıfırdan birlikte oluşturalım. Gerekli soruları bana sor.
-
-Claude hedeflediğin işleri, nerede ve nasıl çalışmak istediğini ve deneyimini sorar. CV'n varsa paylaşabilir, yoksa deneyimini, eğitimini veya gönüllü işlerini anlatabilirsin. Portfolyo gerekmiyor. Arama, CV hazırlama veya başvuru yardımından hangisini istediğini belirt.
-
-Sonraki çalışmalarda profili kullanmak için Claude'a seçtiğin özel klasöre kaydetmesini söyle. Yalnızca bu sohbet için de ilerleyebilirsin. Otomatik başvuru için aynı aday klasöründeki takip dosyasına erişim ve o çalışma için gönderim yetkisi gerekir.
-
-## Chrome ile otomatik başvuru
-
-Claude Cowork'ta **Settings → Cowork → Preferred browser → Chrome (Claude in Chrome)** seç. Chrome eklentisini bağla ve başvuru siteleri için gerekli izinleri ver. Bulut oturumunda belgeyi tarayıcının erişebildiği çalışma alanına kaydet. [Cowork tarayıcı ayarları](https://support.claude.com/en/articles/16607400-use-the-built-in-browser-in-claude-cowork)
-
-Claude Code'da plugin kurulduktan sonra `claude --chrome` çalıştır ve `/eraiy-careers:job-application` seç. Yerel geliştirme için bu klasörde `claude --plugin-dir . --chrome` kullanabilirsin. `/chrome` bağlantıyı ve tarayıcı izinlerini gösterir. [Claude Code ve Chrome](https://code.claude.com/docs/en/chrome)
-
-> Profilime göre Ankara'daki tam zamanlı mağaza vardiya sorumlusu ilanlarını tara. Deneyimime uyan iki ilan için CV hazırla. Başvuru yapma.
-
-CV oluşturucu Python 3.10+ ve [üç Python paketi](skills/job-application/scripts/requirements.txt) kullanır. Claude'un çalıştığı ortamda bunlar varsa yeniden kurulum gerekmez. Chrome olmadan ilan tarama ve CV hazırlama yapılabilir. Gönderim, tarayıcıda gerekli izinlerin, desteklenen formun ve CV yükleme erişiminin bulunmasına bağlıdır.
-
-Aday profili, CV'ler, form yanıtları ve SQLite takip dosyası için ayrı, özel bir çalışma klasörü kullan. Takip dosyası tekrar başvuruyu önlemek için çalışmalar arasında aynı yerde kalmalı. Skill paketinde aday verisi yoktur. Hazırlama modu bilgileri bir işverene göndermez. Başvuru modu yalnızca kullanıcının izin verdiği hedeflere ilgili form verisini ve CV'yi aktarır.
-
-## Claude dizini
-
-GitHub kurulumu yayında. Claude'un herkese açık dizininde adıyla bulunabilmesi için bir yayın lisansı ve Anthropic incelemesi gerekir. [Dizin gönderim rehberi](https://claude.com/docs/plugins/submit)
+**Claude veya Cowork** kullanıyorsan **Plugins → Add marketplace → Add from a repository** yolundan `https://github.com/ErayKulkizaga/eraiy` adresini ekle ve **eraiy-careers** eklentisini kur. [Claude eklenti rehberi](https://support.claude.com/en/articles/13837440-use-plugins-in-claude)
