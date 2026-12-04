@@ -1,0 +1,13 @@
+{
+  "name": "eraiy-careers",
+  "owner": {
+    "name": "ErayKulkizaga"
+  },
+  "plugins": [
+    {
+      "name": "eraiy-careers",
+      "source": "./"
+    }
+  ],
+  "description": "Install the erAIy Careers Claude plugin from GitHub."
+}
