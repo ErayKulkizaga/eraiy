@@ -49,6 +49,12 @@ Claude in Chrome bağlandığında erAIy, açıkça izin verdiğin ilanlarda for
 
 Aday profili, üretilen CV’ler ve başvuru geçmişi için kendi özel çalışma klasörünü kullanabilirsin. Başvuru sırasında ilgili bilgiler ve CV, izin verdiğin işveren formuna aktarılır.
 
+## Takip ve düzenli tarama
+
+v0.3.0 ile birlikte aday klasöründe ilana özel başvuru dosyaları, hatırlatma tarihleri ve CSV dışa aktarma bulunur. Greenhouse ve Lever panoları resmî ilan uçlarından okunabilir. Gmail eşitlemesi isteğe bağlıdır ve kullanıcı onayladığı olayları yerel takibe işler. [Kurulum kontrolü ve ilan dosyası](skills/job-application/references/career-workflow.md)
+
+Günlük veya haftalık raporu ayrı bir görev olarak çalıştırabilirsin. Telegram gönderimi kendi botunu kullanır. [Otomasyon ve rapor ayarları](skills/job-application/references/automation.md)
+
 ## Kurulum
 
 **Claude Code** kullanıyorsan terminalde çalıştır.

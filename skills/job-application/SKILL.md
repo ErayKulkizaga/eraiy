@@ -14,7 +14,15 @@ Read [candidate.md](references/candidate.md) for setup, profile reuse and privac
 - **Set up:** Ask the initial questions, summarize the profile, and save it when the user chooses an authorized private workspace. A bare invocation with no task starts here.
 - **Search:** Find and shortlist openings. Ask about unclear target work, location or work mode. Search needs neither a CV nor contact details.
 - **Prepare:** Tailor a CV and draft answers from the candidate's evidence and the full posting. Read [cv.md](references/cv.md) for production and validation. Search and Prepare only read employer sites.
-- **Apply:** Follow [browser.md](references/browser.md) after explicit authorization for this run. Scope covers named jobs or a batch's target work, mandatory preferences, permitted sites and a maximum number of attempts. Saved preferences never authorize submission. Ask for missing scope while continuing preparation within the existing scope.
+- **Apply:** Follow [browser.md](references/browser.md) after explicit authorization for this run or an active standing grant. Scope covers named jobs or a batch's target work, mandatory preferences, permitted sites and a maximum number of attempts. Ordinary search preferences cannot authorize submission. Ask for missing scope while continuing preparation within the existing scope.
+
+## First run and application workspace
+
+Use [career-workflow.md](references/career-workflow.md) for the doctor check, employer boards, versioned application dossiers, follow-up, CSV export and optional Gmail reconciliation. It defines how to prepare a CV for a specific application and how to hand off a filled form for manual submission. Keep every workspace candidate-specific. For Gmail requests use the explicit read and approval workflow in that reference.
+
+## Recurring work
+
+Use [automation.md](references/automation.md) to configure independent scan and report schedules, personal Telegram delivery and standing application authorization. For recurring runs, reread the chosen private settings and use the persistent tracker. For search and prepare, follow the selected mode without entering candidate data on employer sites.
 
 ## Screen before tailoring
 

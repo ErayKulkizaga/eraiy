@@ -3,7 +3,7 @@ import re
 from datetime import datetime
 import os
 from pathlib import Path
-from xml.sax.saxutils import escape
+from xml.sax.saxutils import escape, quoteattr
 
 from docx import Document
 from docx.enum.text import WD_ALIGN_PARAGRAPH, WD_TAB_ALIGNMENT
@@ -31,13 +31,12 @@ def _doc_title(data):
 
 
 # E-mail addresses and bare web addresses (linkedin.com/in/x, github.com/x, site.com) become clickable links.
-LINK_RE = re.compile(r"[\w.+-]+@[\w-]+(?:\.[\w-]+)+|(?:https?://)?(?:[\w-]+\.)+(?:com|org|net|io|ai|dev|tr|co)(?:/[\w./%-]*[\w/])?")
-
-
-def _href(text):
-    if "@" in text:
-        return "mailto:" + text
-    return text if text.startswith("http") else "https://" + text
+LINK_RE = re.compile(
+    r"""(?P<web>https?://[^\s<>"']+)"""
+    r"|(?P<email>[\w.+-]+@[\w-]+(?:\.[\w-]+)+)"
+    r"""|(?P<bare>(?<![\w@/.-])(?:[\w-]+\.)+[a-z]{2,63}(?:[/?#][^\s<>"']*)?)""",
+    re.IGNORECASE,
+)
 
 
 def _split_links(text):
@@ -46,15 +45,19 @@ def _split_links(text):
     for m in LINK_RE.finditer(text):
         if m.start() > pos:
             out.append((text[pos : m.start()], None))
-        out.append((m.group(0), _href(m.group(0))))
-        pos = m.end()
+        label = m.group(0).rstrip(".,;:!?")
+        while label.endswith(")") and label.count(")") > label.count("("):
+            label = label[:-1]
+        href = label if m.lastgroup == "web" else ("mailto:" if m.lastgroup == "email" else "https://") + label
+        out.append((label, href))
+        pos = m.start() + len(label)
     if pos < len(text):
         out.append((text[pos:], None))
     return out
 
 
 def _pdf_links(text):
-    return "".join(escape(c) if not h else f'<a href="{escape(h)}">{escape(c)}</a>' for c, h in _split_links(text))
+    return "".join(escape(c) if not h else f'<a href={quoteattr(h)}>{escape(c)}</a>' for c, h in _split_links(text))
 
 
 # ---------- DOCX ----------
@@ -148,6 +151,7 @@ def build_pdf(data, path):
     windows = Path(os.environ.get("WINDIR", "C:/Windows")) / "Fonts"
     candidates = (
         (windows, "calibri.ttf", "calibrib.ttf", "calibrii.ttf"),
+        (windows, "arial.ttf", "arialbd.ttf", "ariali.ttf"),
         (Path("/System/Library/Fonts/Supplemental"), "Arial.ttf", "Arial Bold.ttf", "Arial Italic.ttf"),
         (Path("/usr/share/fonts/truetype/dejavu"), "DejaVuSans.ttf", "DejaVuSans-Bold.ttf", "DejaVuSans.ttf"),
     )

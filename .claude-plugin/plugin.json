@@ -1,7 +1,8 @@
 {
   "name": "eraiy-careers",
-  "version": "0.2.0",
+  "version": "0.3.0-rc.1",
   "description": "Set up a personal job search for any occupation, tailor evidence-based resumes, and submit authorized applications in Chrome.",
+  "license": "MIT",
   "author": {
     "name": "ErayKulkizaga"
   }
